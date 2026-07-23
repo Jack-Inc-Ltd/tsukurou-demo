@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex,nofollow,noarchive" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>つくろう｜見て選べる、あなたの会社のホームページ。</title>
+<style>
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  :root{
+    --kinari:#F7F1E6;      /* 生成り */
+    --paper:#FFFDF8;       /* 少し明るい紙 */
+    --ai:#243746;          /* 藍紺 */
+    --ai-deep:#1B2B38;     /* 濃い藍紺（帯） */
+    --mustard:#E0A43B;     /* マスタード */
+    --shu:#D9541E;         /* 朱（差し色） */
+    --ink:#2B2B2B;
+    --dim:#6B7480;
+    --line:rgba(36,55,70,.14);
+    --maru:'Hiragino Maru Gothic ProN','Zen Maru Gothic','Hiragino Sans','Yu Gothic',system-ui,sans-serif;
+  }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{ font-family:var(--maru); color:var(--ink); background:var(--kinari); line-height:1.8;
+    font-feature-settings:"palt"; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ line-height:1.3; letter-spacing:.01em; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ width:min(1080px,92vw); margin-inline:auto; }
+  .section{ padding:clamp(3.5rem,8vw,6.5rem) 0; }
+  .eyebrow{ font-size:.8rem; letter-spacing:.28em; color:var(--mustard); font-weight:700; margin-bottom:.9rem; }
+  .kw{ color:var(--shu); }
+  .lead{ color:var(--dim); font-size:clamp(.95rem,2vw,1.05rem); }
+
+  /* ---------- logo mark ---------- */
+  .mark{ display:inline-flex; align-items:center; gap:.55rem; font-weight:900; color:var(--ai); }
+  .mark svg{ width:34px; height:34px; border-radius:50%; }
+  .mark .wm{ font-size:1.35rem; letter-spacing:.02em; }
+  .mark .wm .r{ color:var(--mustard); }
+
+  /* ---------- buttons ---------- */
+  .btn{ display:inline-flex; align-items:center; gap:.5rem; font-family:var(--maru); font-weight:700;
+    font-size:1rem; padding:.85rem 1.5rem; border-radius:999px; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease; border:none; }
+  .btn-primary{ background:var(--shu); color:#fff; box-shadow:0 10px 24px rgba(217,84,30,.28); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 30px rgba(217,84,30,.34); }
+  .btn-ghost{ background:transparent; color:var(--ai); border:1.5px solid var(--line); }
+  .btn-ghost:hover{ border-color:var(--mustard); color:var(--shu); }
+  .btn .ico{ width:18px; height:18px; }
+
+  /* ---------- header ---------- */
+  header{ position:sticky; top:0; z-index:50; background:rgba(247,241,230,.86);
+    backdrop-filter:saturate(1.2) blur(10px); border-bottom:1px solid var(--line); }
+  header .bar{ display:flex; align-items:center; justify-content:space-between; padding:.75rem 0; }
+  header .btn{ padding:.6rem 1.15rem; font-size:.9rem; }
+
+  /* ---------- hero ---------- */
+  .hero{ position:relative; overflow:hidden; }
+  .hero::before{ content:""; position:absolute; inset:0; z-index:0;
+    background:
+      radial-gradient(60% 55% at 82% 12%, rgba(224,164,59,.24), transparent 62%),
+      radial-gradient(50% 55% at 6% 92%, rgba(217,84,30,.12), transparent 60%),
+      linear-gradient(180deg,#FBF6EC, #F4EDDE); }
+  .hero .ring{ position:absolute; z-index:0; border-radius:50%; border:1.5px solid rgba(36,55,70,.10); }
+  .hero .ring.r1{ width:640px; height:640px; right:-200px; top:-160px; border-color:rgba(224,164,59,.35); }
+  .hero .ring.r2{ width:380px; height:380px; right:-60px; top:60px; }
+  .hero .inner{ position:relative; z-index:1; display:grid; grid-template-columns:1.15fr .85fr; gap:2.5rem; align-items:center;
+    padding:clamp(3rem,7vw,5.5rem) 0 clamp(3.5rem,8vw,6rem); }
+  .hero h1{ font-size:clamp(2.6rem,7vw,4.4rem); font-weight:900; color:var(--ai); letter-spacing:.02em; }
+  .hero h1 .r{ color:var(--mustard); }
+  .hero .sub{ font-size:clamp(1.15rem,2.6vw,1.6rem); font-weight:700; color:var(--ai); margin-top:1rem; }
+  .hero p.desc{ margin:1.4rem 0 2rem; color:#48525c; max-width:34ch; }
+  .hero .cta-row{ display:flex; gap:.9rem; flex-wrap:wrap; align-items:center; }
+  .hero .microcopy{ margin-top:1rem; font-size:.82rem; color:var(--dim); }
+
+  /* hero 右：3案チラ見せ（重なりカード） */
+  .peek{ position:relative; height:340px; }
+  .peek .card{ position:absolute; width:74%; border-radius:12px; overflow:hidden; box-shadow:0 18px 40px rgba(36,55,70,.18);
+    border:1px solid rgba(255,255,255,.5); }
+  .peek .c1{ left:0; top:16px; transform:rotate(-6deg); z-index:1; }
+  .peek .c2{ left:13%; top:64px; transform:rotate(2deg); z-index:2; }
+  .peek .c3{ left:26%; top:120px; transform:rotate(9deg); z-index:3; }
+  .mini{ aspect-ratio:16/11; padding:14px 15px; font-size:9px; line-height:1.5; display:flex; flex-direction:column; }
+  .mini .mnav{ display:flex; justify-content:space-between; font-size:6.5px; letter-spacing:.14em; opacity:.8; margin-bottom:auto; }
+  .mini .meye{ font-size:6px; letter-spacing:.28em; text-transform:uppercase; margin-bottom:5px; }
+  .mini h4{ font-size:14px; line-height:1.18; margin-bottom:6px; font-weight:800; }
+  .mini .mcta{ margin-top:7px; font-size:7px; font-weight:700; padding:4px 8px; width:max-content; border-radius:3px; }
+
+  /* mockup skins: A=高級(黒金) B=ミニマル(白青) C=力強い(黒赤) */
+  .sk-a{ background:radial-gradient(120% 90% at 82% 8%, rgba(150,120,60,.5), transparent 55%), linear-gradient(160deg,#15100f,#0a0a0a); color:#f4f2ee; }
+  .sk-a .mnav,.sk-a .meye{ color:#cbb994; } .sk-a h4{ font-family:'Hiragino Mincho ProN','Yu Mincho',serif; font-weight:600; }
+  .sk-a h4 .kw{ color:#c8324a; } .sk-a .mcta{ background:#cbb994; color:#12100c; }
+  .sk-b{ background:#f6f4ef; color:#22262b; } .sk-b .mnav,.sk-b .meye{ color:#8b9099; }
+  .sk-b h4{ font-weight:300; } .sk-b h4 .kw{ font-weight:600; border-bottom:2px solid #3a5a86; }
+  .sk-b .mcta{ color:#3a5a86; border-bottom:1px solid #3a5a86; border-radius:0; padding:3px 0; }
+  .sk-c{ background-color:#0f1013; background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+    background-size:25% 25%; color:#f2f2f2; } .sk-c .mnav{ color:#d8d8d8; } .sk-c .meye{ color:#ff5a2c; font-weight:700; }
+  .sk-c h4{ font-weight:900; letter-spacing:-.02em; } .sk-c h4 .kw{ color:#ff5a2c; } .sk-c .mcta{ background:#ff5a2c; color:#0f1013; }
+
+  /* ---------- 悩み（藍紺の帯） ---------- */
+  .band-dark{ background:linear-gradient(180deg,var(--ai),var(--ai-deep)); color:#EDE6D6; }
+  .band-dark .eyebrow{ color:var(--mustard); }
+  .band-dark h2{ font-size:clamp(1.6rem,4vw,2.3rem); font-weight:900; color:#fff; margin-bottom:.6rem; }
+  .band-dark .quote{ font-size:clamp(1.2rem,3vw,1.7rem); color:#fff; font-weight:700; margin:1.2rem 0; }
+  .worries{ display:grid; grid-template-columns:repeat(2,1fr); gap:1rem 1.6rem; margin-top:2rem; }
+  .worry{ display:flex; gap:.9rem; align-items:flex-start; padding:1rem 1.1rem; border-radius:12px;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); }
+  .worry .ico{ flex:none; width:26px; height:26px; color:var(--mustard); }
+  .worry p{ font-size:.95rem; color:#E7E0D2; }
+  .band-dark .turn{ margin-top:2rem; font-size:1.05rem; color:#fff; }
+  .band-dark .turn b{ color:var(--mustard); }
+
+  /* ---------- 3案（主役） ---------- */
+  .three .head{ text-align:center; margin-bottom:2.6rem; }
+  .three h2{ font-size:clamp(1.9rem,4.5vw,2.8rem); font-weight:900; color:var(--ai); }
+  .three h2 small{ display:block; font-size:.9rem; font-weight:700; letter-spacing:.2em; color:var(--mustard); margin-bottom:.6rem; }
+  .browser{ background:var(--paper); border:1px solid var(--line); border-radius:14px; overflow:hidden;
+    box-shadow:0 12px 30px rgba(36,55,70,.10); transition:transform .2s ease, box-shadow .2s ease; }
+  .browser:hover{ transform:translateY(-4px); box-shadow:0 20px 44px rgba(36,55,70,.16); }
+  .chrome{ display:flex; align-items:center; gap:6px; padding:9px 12px; background:#ECE4D5; border-bottom:1px solid var(--line); }
+  .chrome i{ width:9px; height:9px; border-radius:50%; background:#c9bda6; display:block; }
+  .chrome .url{ margin-left:8px; font-size:.66rem; color:#8a7f6b; background:#fff; border-radius:5px; padding:3px 9px; letter-spacing:.02em; }
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; align-items:start; }
+  .case .label{ display:flex; align-items:baseline; gap:.5rem; margin:.9rem .2rem .1rem; }
+  .case .label .no{ font-size:.72rem; letter-spacing:.2em; color:var(--mustard); font-weight:700; }
+  .case .label h3{ font-size:1.05rem; color:var(--ai); font-weight:800; }
+  /* 大きめmockup（3案セクション用） */
+  .shot{ aspect-ratio:16/12; padding:20px 22px; display:flex; flex-direction:column; font-size:11px; line-height:1.55; }
+  .shot .mnav{ display:flex; justify-content:space-between; font-size:7px; letter-spacing:.16em; opacity:.85; }
+  .shot .meye{ font-size:7px; letter-spacing:.3em; text-transform:uppercase; margin:auto 0 6px; }
+  .shot h4{ font-size:19px; line-height:1.16; margin-bottom:7px; font-weight:800; }
+  .shot .mlede{ font-size:8.5px; opacity:.75; max-width:30ch; margin-bottom:9px; }
+  .shot .mcta{ font-size:8px; font-weight:700; padding:5px 11px; width:max-content; border-radius:3px; }
+  .shot .mstats{ display:flex; gap:12px; margin:5px 0 8px; }
+  .shot .mstats b{ font-size:13px; font-weight:900; display:block; } .shot .mstats span{ font-size:6px; letter-spacing:.1em; opacity:.7; }
+  .three .note{ text-align:center; margin-top:2.4rem; color:var(--dim); max-width:52ch; margin-inline:auto; }
+  .three .note b{ color:var(--ai); }
+
+  /* ---------- フロー ---------- */
+  .flow h2{ font-size:clamp(1.7rem,4vw,2.4rem); font-weight:900; color:var(--ai); text-align:center; }
+  .flow .sub{ text-align:center; color:var(--dim); margin:.6rem 0 3rem; }
+  .steps{ position:relative; display:grid; gap:1.4rem; }
+  .steps::before{ content:""; position:absolute; left:27px; top:12px; bottom:12px; width:2px;
+    background:linear-gradient(var(--mustard),rgba(224,164,59,.25)); }
+  .step{ position:relative; display:grid; grid-template-columns:56px 1fr; gap:1.1rem; align-items:start; }
+  .step .dot{ position:relative; z-index:1; width:56px; height:56px; border-radius:50%; background:var(--paper);
+    border:2px solid var(--mustard); display:flex; align-items:center; justify-content:center; color:var(--ai); }
+  .step .dot .ico{ width:26px; height:26px; }
+  .step .no{ font-size:.72rem; letter-spacing:.2em; color:var(--mustard); font-weight:700; }
+  .step h3{ font-size:1.15rem; color:var(--ai); font-weight:800; margin:.15rem 0 .35rem; }
+  .step p{ color:#4a545e; font-size:.95rem; }
+
+  /* ---------- 制作例 ---------- */
+  .work{ background:linear-gradient(180deg,#F1E9DA,#F7F1E6); }
+  .work .inner{ display:grid; grid-template-columns:1fr 1fr; gap:2.4rem; align-items:center; }
+  .work h2{ font-size:clamp(1.6rem,4vw,2.2rem); font-weight:900; color:var(--ai); }
+  .work p{ color:#4a545e; margin-top:1rem; }
+  .work .meta{ margin-top:1.3rem; display:flex; gap:.6rem; flex-wrap:wrap; }
+  .work .meta span{ font-size:.78rem; color:var(--ai); background:rgba(36,55,70,.07); border:1px solid var(--line);
+    border-radius:999px; padding:.3rem .8rem; }
+  .work-shot{ aspect-ratio:16/11; padding:22px 24px; display:flex; flex-direction:column; color:#EDEDED;
+    background:radial-gradient(120% 80% at 78% 10%, rgba(224,164,59,.18), transparent 55%), linear-gradient(160deg,#2a3742,#1a232b); }
+  .work-shot .mnav{ display:flex; justify-content:space-between; font-size:7.5px; letter-spacing:.18em; opacity:.85; }
+  .work-shot .meye{ font-size:7px; letter-spacing:.3em; margin:auto 0 7px; color:var(--mustard); }
+  .work-shot h4{ font-family:'Hiragino Mincho ProN','Yu Mincho',serif; font-size:20px; font-weight:600; line-height:1.25; margin-bottom:7px; }
+  .work-shot .mlede{ font-size:8.5px; opacity:.75; max-width:32ch; }
+  .work-shot .mcta{ margin-top:9px; font-size:8px; font-weight:700; background:var(--mustard); color:#1a232b; padding:5px 11px; width:max-content; border-radius:3px; }
+
+  /* ---------- 料金 ---------- */
+  .price{ text-align:center; }
+  .price h2{ font-size:clamp(1.5rem,3.6vw,2.1rem); font-weight:900; color:var(--ai); }
+  .price p{ color:#4a545e; max-width:46ch; margin:1.1rem auto 0; }
+  .price .card{ margin:2rem auto 0; width:min(520px,100%); background:var(--paper); border:1px solid var(--line);
+    border-radius:16px; padding:2rem 1.8rem; box-shadow:0 12px 30px rgba(36,55,70,.08); }
+  .price .card .big{ font-size:1.4rem; font-weight:900; color:var(--ai); }
+  .price .card .big b{ color:var(--shu); }
+  .price .card .note2{ display:block; font-size:.86rem; color:var(--dim); margin-top:.6rem; }
+
+  /* ---------- FAQ ---------- */
+  .faq h2{ font-size:clamp(1.6rem,4vw,2.2rem); font-weight:900; color:var(--ai); text-align:center; margin-bottom:.5rem; }
+  .faq .sub{ text-align:center; color:var(--dim); margin-bottom:2.4rem; }
+  details{ background:var(--paper); border:1px solid var(--line); border-radius:12px; margin-bottom:.8rem; overflow:hidden; }
+  details summary{ list-style:none; cursor:pointer; padding:1.1rem 1.3rem; font-weight:800; color:var(--ai);
+    display:flex; align-items:center; gap:.8rem; }
+  details summary::-webkit-details-marker{ display:none; }
+  details summary .q{ flex:none; width:24px; height:24px; border-radius:50%; background:var(--kinari);
+    display:flex; align-items:center; justify-content:center; color:var(--mustard); font-weight:900; font-size:.85rem; }
+  details summary .plus{ margin-left:auto; color:var(--mustard); transition:transform .2s; font-size:1.2rem; }
+  details[open] summary .plus{ transform:rotate(45deg); }
+  details .a{ padding:0 1.3rem 1.2rem 3.4rem; color:#4a545e; font-size:.95rem; }
+
+  /* ---------- 最終CTA ---------- */
+  .final{ background:linear-gradient(160deg,var(--ai),var(--ai-deep)); color:#fff; }
+  .final .inner{ display:grid; grid-template-columns:1.3fr .7fr; gap:2.4rem; align-items:center; }
+  .final h2{ font-size:clamp(2rem,5vw,3rem); font-weight:900; }
+  .final h2 .r{ color:var(--mustard); }
+  .final p{ color:#D9E0E6; margin:1rem 0 1.8rem; max-width:36ch; }
+  .final .cta-row{ display:flex; gap:.9rem; flex-wrap:wrap; }
+  .final .btn-ghost{ color:#fff; border-color:rgba(255,255,255,.4); }
+  .final .btn-ghost:hover{ border-color:var(--mustard); color:var(--mustard); }
+  .final .microcopy{ margin-top:1.1rem; font-size:.82rem; color:#AEB9C2; }
+  .qrcard{ background:#fff; border-radius:16px; padding:1.2rem; text-align:center; color:var(--ai); }
+  .qrcard img{ width:100%; max-width:180px; image-rendering:pixelated; border-radius:8px; display:block; margin-inline:auto; }
+  .qrcard .cap{ font-size:.8rem; font-weight:700; margin-top:.6rem; }
+
+  /* ---------- footer ---------- */
+  footer{ background:var(--ai-deep); color:#AEB9C2; padding:2.4rem 0; }
+  footer .row{ display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+  footer .mark{ color:#fff; } footer .mark .wm .r{ color:var(--mustard); }
+  footer .small{ font-size:.8rem; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .hero .inner{ grid-template-columns:1fr; } .peek{ display:none; }
+    .worries{ grid-template-columns:1fr; }
+    .grid3{ grid-template-columns:1fr; max-width:460px; margin-inline:auto; }
+    .work .inner,.final .inner{ grid-template-columns:1fr; }
+    .final .qrcard{ order:-1; width:min(240px,70%); margin-inline:auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== header ===== -->
+<header>
+  <div class="wrap bar">
+    <span class="mark">
+      <svg viewBox="0 0 1080 1080" aria-hidden="true"><circle cx="540" cy="540" r="470" fill="#F7F1E6"/><circle cx="540" cy="540" r="470" fill="none" stroke="#E0A43B" stroke-width="26"/><text x="540" y="470" text-anchor="middle" font-family="'Hiragino Maru Gothic ProN',sans-serif" font-weight="800" font-size="300" fill="#243746">つく</text><text x="540" y="800" text-anchor="middle" font-family="'Hiragino Maru Gothic ProN',sans-serif" font-weight="800" font-size="300" fill="#243746">ろう<tspan fill="#E0A43B">、</tspan></text></svg>
+      <span class="wm">つくろう<span class="r">、</span></span>
+    </span>
+    <a class="btn btn-primary" href="https://lin.ee/tx08Akp">LINEで無料相談</a>
+  </div>
+</header>
+
+<!-- ===== hero ===== -->
+<section class="hero">
+  <span class="ring r1"></span><span class="ring r2"></span>
+  <div class="wrap inner">
+    <div>
+      <p class="eyebrow">HP制作「つくろう」</p>
+      <h1>さあ、つくろう<span class="r">。</span></h1>
+      <p class="sub">見て選べる、あなたの会社のホームページ。</p>
+      <p class="desc">「ホームページは欲しいけど、何を頼めばいいか分からない」。<br>そんな地方の会社・お店のために、つくろうは<b>3つのデザイン案を、その場で見比べて選べる</b>制作をしています。完成してから「思っていたのと違う」がありません。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://lin.ee/tx08Akp">公式LINEで無料相談する
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#three">3案を見てみる</a>
+      </div>
+      <p class="microcopy">相談は無料・売り込みはしません。友だち追加後、簡単な質問に答えるだけです。</p>
+    </div>
+    <!-- 3案チラ見せ -->
+    <div class="peek" aria-hidden="true">
+      <div class="card c1"><div class="mini sk-a"><div class="mnav"><span>YAMADA</span><span>CONTACT</span></div><div class="meye">Custom Home</div><h4>住まいづくりを、<span class="kw">まっすぐ</span>に。</h4><span class="mcta">お問い合わせ →</span></div></div>
+      <div class="card c2"><div class="mini sk-b"><div class="mnav"><span>山田工務店</span><span>CONTACT</span></div><div class="meye">福岡の注文住宅</div><h4>住まいづくりを、<span class="kw">まっすぐ</span>に。</h4><span class="mcta">お問い合わせ →</span></div></div>
+      <div class="card c3"><div class="mini sk-c"><div class="mnav"><span>山田工務店</span><span>◯</span></div><div style="margin-top:auto"><div class="meye">注文住宅</div><h4>まっすぐ、<span class="kw">建てる</span>。</h4><span class="mcta">お問い合わせ →</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 悩み ===== -->
+<section class="section band-dark">
+  <div class="wrap">
+    <p class="eyebrow">こんなこと、ありませんか</p>
+    <h2>ホームページのこと、<br>実はよく分からない。</h2>
+    <p class="quote">「何から頼めばいいのか、分からない。」</p>
+    <p>そう感じているなら、それはとても普通のことです。はじめてのことは、誰でも不安になります。</p>
+    <div class="worries">
+      <div class="worry"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><p>ホームページが無い、または何年も更新していない。</p></div>
+      <div class="worry"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg><p>頼んでも、出来上がるまで完成イメージが分からず不安。</p></div>
+      <div class="worry"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg><p>「レスポンシブ」「SEO」など専門用語だらけで、何を決めているのか分からない。</p></div>
+      <div class="worry"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><p>見積もりだけ聞いて、そのまま連絡が途絶えてしまった経験がある。</p></div>
+    </div>
+    <p class="turn">つくろうは、この<b>「イメージできない不安」を最初に解消する</b>ところから始めます。</p>
+  </div>
+</section>
+
+<!-- ===== 3案（主役） ===== -->
+<section class="section three" id="three">
+  <div class="wrap">
+    <div class="head">
+      <h2><small>つくろうが選ばれる理由</small>決める前に、見る。</h2>
+      <p class="lead">会社名を教えてもらうと、<b>3つのデザイン方向性を「実際の画面」で</b>お見せします。見比べて、しっくりくるものを選べます。</p>
+    </div>
+    <div class="grid3">
+      <!-- A -->
+      <div class="case">
+        <div class="browser">
+          <div class="chrome"><i></i><i></i><i></i><span class="url">yamada-koumuten.jp</span></div>
+          <div class="shot sk-a">
+            <div class="mnav"><span>YAMADA</span><span>BUSINESS　COMPANY　CONTACT</span></div>
+            <div class="meye">Custom Home Fukuoka</div>
+            <h4>住まいづくりを、<span class="kw">まっすぐ</span>に。</h4>
+            <p class="mlede">地元・福岡で30年。家族の暮らしに寄り添う、手の届く注文住宅を。</p>
+            <span class="mcta">お問い合わせ →</span>
+          </div>
+        </div>
+        <div class="label"><span class="no">案 01</span><h3>高級・落ち着き</h3></div>
+        <span style="margin-left:.2rem;color:var(--dim);font-size:.78rem">黒 × ゴールド｜上質・信頼感</span>
+      </div>
+      <!-- B -->
+      <div class="case">
+        <div class="browser">
+          <div class="chrome"><i></i><i></i><i></i><span class="url">yamada-koumuten.jp</span></div>
+          <div class="shot sk-b">
+            <div class="mnav"><span>山田工務店</span><span>事業　会社　お問い合わせ</span></div>
+            <div class="meye">福岡の注文住宅</div>
+            <h4>住まいづくりを、<span class="kw">まっすぐ</span>に。</h4>
+            <p class="mlede">地元・福岡で30年。家族の暮らしに寄り添う、手の届く注文住宅を。</p>
+            <span class="mcta">お問い合わせ →</span>
+          </div>
+        </div>
+        <div class="label"><span class="no">案 02</span><h3>清潔・ミニマル</h3></div>
+        <span style="margin-left:.2rem;color:var(--dim);font-size:.78rem">白 × 極細｜やさしい・見やすい</span>
+      </div>
+      <!-- C -->
+      <div class="case">
+        <div class="browser">
+          <div class="chrome"><i></i><i></i><i></i><span class="url">yamada-koumuten.jp</span></div>
+          <div class="shot sk-c">
+            <div class="mnav"><span>山田工務店</span><span>MENU</span></div>
+            <div style="margin-top:auto">
+              <div class="meye">注文住宅</div>
+              <h4>まっすぐ、<span class="kw">建てる</span>。</h4>
+              <div class="mstats"><div><b>30年</b><span>地域実績</span></div><div><b>500棟</b><span>施工数</span></div></div>
+              <span class="mcta">お問い合わせ →</span>
+            </div>
+          </div>
+        </div>
+        <div class="label"><span class="no">案 03</span><h3>力強い・現代的</h3></div>
+        <span style="margin-left:.2rem;color:var(--dim);font-size:.78rem">グリッド × 極太｜元気・実績訴求</span>
+      </div>
+    </div>
+    <p class="note">この3案は、わたしたちが独自につくった<b>「3案ジェネレータ」</b>という仕組みでお見せしています。無料相談のとき、その場であなたの会社名を入れてご覧いただけます。だから、完成イメージのズレが起きません。</p>
+  </div>
+</section>
+
+<!-- ===== フロー ===== -->
+<section class="section flow">
+  <div class="wrap">
+    <h2>つくる流れ</h2>
+    <p class="sub">相談から納品まで、迷わせません。難しい言葉は使わず、一つずつ一緒に決めていきます。</p>
+    <div class="steps">
+      <div class="step">
+        <div class="dot"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div><span class="no">STEP 01</span><h3>無料相談（オンラインでも対面でも）</h3><p>今のお悩みや、どんな会社・お店かを聞かせてください。所要時間の目安は30分ほど。押し売りはしません。</p></div>
+      </div>
+      <div class="step">
+        <div class="dot"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 4v5"/></svg></div>
+        <div><span class="no">STEP 02</span><h3>3案のご提示</h3><p>その場で3つのデザイン方向性をお見せします。見比べて、しっくりくるものを選んでください。色や余白もその場で調整できます。</p></div>
+      </div>
+      <div class="step">
+        <div class="dot"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M3 20h4l11-11a2.5 2.5 0 00-4-4L3 16z"/></svg></div>
+        <div><span class="no">STEP 03</span><h3>制作</h3><p>選んでいただいた案をもとに、文章・写真・お問い合わせ機能などを整えながらつくっていきます。</p></div>
+      </div>
+      <div class="step">
+        <div class="dot"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <div><span class="no">STEP 04</span><h3>納品・公開</h3><p>完成一式と公開の手順をお渡しします。公開やその後の更新は基本ご自身で。難しいところは、隣について一緒に進めます。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 制作例 ===== -->
+<section class="section work">
+  <div class="wrap inner">
+    <div>
+      <p class="eyebrow">制作例</p>
+      <h2>実際につくった<br>ホームページ。</h2>
+      <p>建設業のお客様（美翔 様）のコーポレートサイトを制作しました。会社の実績や事業内容が、はじめて訪れた方にも伝わるよう、落ち着いた配色と分かりやすい構成でまとめています。</p>
+      <div class="meta"><span>建設業</span><span>コーポレートサイト</span><span>信頼感を重視</span></div>
+    </div>
+    <div class="browser">
+      <div class="chrome"><i></i><i></i><i></i><span class="url">bisho-corp.jp</span></div>
+      <div class="work-shot">
+        <div class="mnav"><span>美翔</span><span>事業案内　施工実績　会社概要　お問い合わせ</span></div>
+        <div class="meye">CONSTRUCTION</div>
+        <h4>確かな技術で、<br>まちの未来をかたちに。</h4>
+        <p class="mlede">創業以来培ってきた施工実績と信頼で、地域の暮らしを支えます。</p>
+        <span class="mcta">お問い合わせ →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 料金 ===== -->
+<section class="section price">
+  <div class="wrap">
+    <p class="eyebrow">料金について</p>
+    <h2>まずは無料相談で、<br>お話を聞かせてください。</h2>
+    <p>サイトに必要な内容は、会社・お店によって一つひとつ違います。ページ数や機能によって、必要な作業も変わります。だから料金は、無料相談でお話をうかがったうえで、お見積もりとしてお出しします。</p>
+    <div class="card">
+      <span class="big">まずは <b>無料相談</b> から。</span>
+      <span class="note2">「金額感だけ知りたい」というご相談も歓迎です。押し売りはしません。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section faq">
+  <div class="wrap" style="max-width:760px">
+    <h2>よくある質問</h2>
+    <p class="sub">気になること、先にお答えします。</p>
+    <details open><summary><span class="q">Q</span>何を準備すればいいですか？<span class="plus">＋</span></summary><div class="a">会社の基本情報・載せたい写真・伝えたい一言、この3つがあれば十分です。まだ揃っていなくても、相談のなかで一緒に整理していくので大丈夫です。</div></details>
+    <details><summary><span class="q">Q</span>公開後の更新はどうすればいいですか？<span class="plus">＋</span></summary><div class="a">基本はご自身で更新できるようにお渡しします。やり方もお伝えします。難しい部分は、隣について一緒に進めますのでご安心ください。</div></details>
+    <details><summary><span class="q">Q</span>どのくらいの期間でできますか？<span class="plus">＋</span></summary><div class="a">内容やページ数によりますが、目安は無料相談のときにお伝えします。急ぎのご事情があれば、まずご相談ください。</div></details>
+    <details><summary><span class="q">Q</span>3案の中から選んだあと、変更はできますか？<span class="plus">＋</span></summary><div class="a">はい。選んでいただいた案をベースに、色や文字、写真などを調整しながら仕上げます。「思っていたのと違う」を防ぐための3案です。</div></details>
+    <details><summary><span class="q">Q</span>遠方でも頼めますか？<span class="plus">＋</span></summary><div class="a">はい。相談はオンラインでも対応します。まずは公式LINEから、お気軽にお声がけください。</div></details>
+  </div>
+</section>
+
+<!-- ===== 最終CTA ===== -->
+<section class="section final">
+  <div class="wrap inner">
+    <div>
+      <p class="eyebrow" style="color:var(--mustard)">最後に</p>
+      <h2>さあ、つくろう<span class="r">。</span></h2>
+      <p>見て選べる、あなたの会社のホームページ。まずは公式LINEで無料相談から。売り込みはしません、気軽にどうぞ。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://lin.ee/tx08Akp">公式LINEで無料相談する</a>
+        <a class="btn btn-ghost" href="https://lin.ee/tx08Akp">無料HP診断をもらう</a>
+      </div>
+      <p class="microcopy">友だち追加後、簡単な質問に答えるだけです。しつこいご連絡はしません。</p>
+    </div>
+    <div class="qrcard">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhAAAAIQAQMAAADqzsXKAAAABlBMVEUkN0b///+UmruKAAAB1ElEQVR42u3dO47DMAwAUSP3v3O2WBjiz2myzYLPQAJEtqdQMSApUbneX18XBAQEBAQEBERDXOn6Hcnf9/j07Ov6+oKAgPgPiOCF2wfZCscY55OfNZ0QENt8cf86PjhxxRRtnHHTCQHBF/FXzEf4AgKCL44Das4hvoCAgHiuX8TaZq5mqF9AQGz3RR75/Klvm04IiE2+aIusV65bxNpFv0wnBMQ2X+RYI7oiOqPnJHwBAbHNF90C1Q91fUT9AgJic3yRY4q+hpp3ZJy7phMCYmM+0rONGoNUu/AFBMQ2X8T84lhjjj/yjnG+gIDYWL/Iu79rd9lTxsIXEBA7fdF7y/LaSX1WfAEBsTUfmbrWe2Uj5y/qnRAQG33R1z2e7vd4w3RCQOzKR+aMJEcZfR8GX0BAiC9y5bN3uGfTmE4IiG3xxbync+4yO1bhCwiIfb6ofST9BIze136/bTohIDbGF5/O8IxWiTkLX0BAbKtf9Dyj1yn6PfULCIiNvniuYdS+s34OhumEgNjmixhbTLu0prO15CMQEHwxrY/Umqh8BAKCL+azcXJ+op8dAkL94vmfEGvfu/3gEBB7fVFHpjMvpoyFLyAgtvnCf09DQEBAQEBA/CHiB/ByneVl0lCiAAAAAElFTkSuQmCC" alt="つくろう 公式LINE QRコード" />
+      <p class="cap">LINEで友だち追加</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== footer ===== -->
+<footer>
+  <div class="wrap row">
+    <span class="mark"><span class="wm">つくろう<span class="r">、</span></span></span>
+    <span class="small">見て選べるホームページ制作　｜　運営：Jack株式会社（tsukurou.jp）　｜　Instagram @tsukurou68</span>
+  </div>
+</footer>
+
+</body>
+</html>

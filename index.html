@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex,nofollow,noarchive" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>つくろう｜デモ（社内・営業用）</title>
+<style>
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  :root{ color-scheme: light;
+    --kinari:#F7F1E6; --paper:#FFFDF8; --ai:#243746; --ai-deep:#1B2B38;
+    --mustard:#E0A43B; --shu:#D9541E; --dim:#6B7480; --line:rgba(36,55,70,.14);
+    --maru:'Hiragino Maru Gothic ProN','Zen Maru Gothic','Hiragino Sans','Yu Gothic',system-ui,sans-serif; }
+  body{ font-family:var(--maru); background:
+      radial-gradient(60% 50% at 85% 0%, rgba(224,164,59,.18), transparent 60%), var(--kinari);
+    color:#2B2B2B; line-height:1.8; min-height:100vh; padding:clamp(2rem,6vw,4.5rem) clamp(1rem,5vw,2rem); }
+  .wrap{ width:min(880px,100%); margin-inline:auto; }
+  .mark{ display:inline-flex; align-items:center; gap:.6rem; font-weight:900; color:var(--ai); font-size:1.4rem; }
+  .mark svg{ width:36px; height:36px; }
+  .mark .r{ color:var(--mustard); }
+  .eyebrow{ font-size:.78rem; letter-spacing:.26em; color:var(--mustard); font-weight:700; margin:2.2rem 0 .6rem; }
+  h1{ font-size:clamp(1.6rem,4.5vw,2.3rem); font-weight:900; color:var(--ai); line-height:1.35; }
+  .lead{ color:#4a545e; margin-top:.9rem; max-width:52ch; }
+  .cards{ display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin-top:2.4rem; }
+  .card{ display:block; background:var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding:1.5rem 1.4rem; text-decoration:none; color:inherit; transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  .card:hover{ transform:translateY(-3px); box-shadow:0 16px 34px rgba(36,55,70,.13); border-color:var(--mustard); }
+  .card:focus-visible{ outline:3px solid var(--mustard); outline-offset:3px; }
+  .card .tag{ font-size:.68rem; letter-spacing:.16em; font-weight:700; color:var(--shu); }
+  .card h2{ font-size:1.15rem; color:var(--ai); font-weight:900; margin:.35rem 0 .5rem; }
+  .card p{ font-size:.88rem; color:#5b656e; }
+  .card .go{ display:inline-flex; align-items:center; gap:.35rem; margin-top:.9rem; font-size:.85rem; font-weight:700; color:var(--shu); }
+  .note{ margin-top:2.6rem; padding:1.1rem 1.2rem; border-left:3px solid var(--mustard);
+    background:rgba(255,255,255,.6); font-size:.84rem; color:#4a545e; border-radius:0 10px 10px 0; }
+  .note b{ color:var(--ai); }
+  footer{ margin-top:2.4rem; font-size:.76rem; color:var(--dim); border-top:1px solid var(--line); padding-top:1.1rem; }
+  @media (max-width:680px){ .cards{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="mark">
+    <svg viewBox="0 0 1080 1080" aria-hidden="true"><circle cx="540" cy="540" r="470" fill="#F7F1E6"/><circle cx="540" cy="540" r="470" fill="none" stroke="#E0A43B" stroke-width="26"/><text x="540" y="470" text-anchor="middle" font-family="'Hiragino Maru Gothic ProN',sans-serif" font-weight="800" font-size="300" fill="#243746">つく</text><text x="540" y="800" text-anchor="middle" font-family="'Hiragino Maru Gothic ProN',sans-serif" font-weight="800" font-size="300" fill="#243746">ろう<tspan fill="#E0A43B">、</tspan></text></svg>
+    <span>つくろう<span class="r">、</span></span>
+  </span>
+
+  <p class="eyebrow">DEMO ／ 営業・社内共有用</p>
+  <h1>見て選べる、あなたの会社のホームページ。<br>そのデモ一式です。</h1>
+  <p class="lead">商談でそのまま開いて使えます。ログイン不要・スマホでも開けます。下の2つから選んでください。</p>
+
+  <div class="cards">
+    <a class="card" href="./generator.html">
+      <span class="tag">商談で使う</span>
+      <h2>3案ジェネレータ</h2>
+      <p>お客様の会社名・業種・キャッチを入れると、<b>高級／ミニマル／力強い</b>の3案が“スクロールできるミニサイト”になって即完成。色・余白・速度もその場で調整できます。</p>
+      <span class="go">開く →</span>
+    </a>
+    <a class="card" href="./lp.html">
+      <span class="tag">見せる・送る</span>
+      <h2>つくろう LP</h2>
+      <p>つくろうの紹介ページ。3案から選べる仕組み、制作の流れ、料金の考え方、よくある質問、公式LINEの相談導線まで一通り。</p>
+      <span class="go">開く →</span>
+    </a>
+  </div>
+
+  <div class="note">
+    <b>取り扱いのお願い。</b>このページはリンクを知っている人なら誰でも開けます（検索には出ません）。<b>SNS等への公開投稿は控えてください。</b>商談・社内共有の範囲でお使いください。内容は随時更新されます。
+  </div>
+
+  <footer>つくろう（運営：Jack株式会社）｜ 制作のみ受託のホームページ制作 ／ このデモは非公開運用（noindex）です。</footer>
+</div>
+</body>
+</html>
